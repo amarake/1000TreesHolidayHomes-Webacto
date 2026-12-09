@@ -159,6 +159,22 @@
       else otherCityInput.value = "";
     });
 
+    // Primary Interest nusar budget options badalto
+    const interestSelect = document.getElementById("interest");
+    const budgetSelect = document.getElementById("budget");
+    const BUDGET_OPTIONS = {
+      Plot: ["20 Lakhs - 30 Lakhs", "30 Lakhs - 50 Lakhs", "50 Lakhs+"],
+      Bungalow: ["38 Lakhs - 40 Lakhs", "40 Lakhs - 50 Lakhs", "50 Lakhs - 60 Lakhs"],
+    };
+    function renderBudgetOptions() {
+      const list = BUDGET_OPTIONS[interestSelect.value] || BUDGET_OPTIONS.Plot;
+      budgetSelect.innerHTML = "";
+      budgetSelect.add(new Option("Approximate Budget Range *", ""));
+      list.forEach((label) => budgetSelect.add(new Option(label, label)));
+    }
+    interestSelect.addEventListener("change", renderBudgetOptions);
+    renderBudgetOptions();
+
     function showError(msg) {
       formError.textContent = msg;
       formError.classList.remove("hidden");
@@ -229,8 +245,9 @@
         city: data.city,
         interest: data.interest,
         budget: data.budget,
-        visitDate: data.visitDate,
-        visitTime: data.visitTime,
+        // CRM custom field names = label slug (e.g. label "Visit Date" -> visit_date)
+        visit_date: data.visitDate,
+        visit_time: data.visitTime,
       });
 
       // Existing lead update: campaign is not sent, so the original campaign (e.g. landing page) stays
