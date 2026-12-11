@@ -50,7 +50,7 @@
 
       <select id="city" name="city" required
         class="w-full rounded-2xl border border-white/15 bg-white/5 px-5 py-3.5 text-white outline-none transition focus:border-white/40 focus:bg-white/10">
-        <option value="" selected disabled hidden>Select Your City *</option>
+        <option value="">Select Your City *</option>
         <option>Mumbai</option>
         <option>Pune</option>
         <option>Other</option>
@@ -62,7 +62,7 @@
 
       <select id="interest" name="interest" required
         class="w-full rounded-2xl border border-white/15 bg-white/5 px-5 py-3.5 text-white outline-none transition focus:border-white/40 focus:bg-white/10">
-        <option value="" selected disabled hidden>Primary Interest *</option>
+        <option value="">Primary Interest *</option>
         <option>Plot</option>
         <!-- <option>Investment</option> -->
         <option>Bungalow</option>
@@ -70,7 +70,7 @@
 
       <select id="budget" name="budget" required
         class="w-full rounded-2xl border border-white/15 bg-white/5 px-5 py-3.5 text-white outline-none transition focus:border-white/40 focus:bg-white/10">
-        <option value="" selected disabled hidden>Approximate Budget Range *</option>
+        <option value="">Approximate Budget Range *</option>
         <option>20 Lakhs - 30 Lakhs</option>
         <option>30 Lakhs - 50 Lakhs</option>
         <option>50 Lakhs+</option>
@@ -86,7 +86,7 @@
           <label for="visitTime" class="mb-1.5 block pl-1 text-xs font-medium text-white/60">Meeting Time *</label>
           <select id="visitTime" name="visitTime" required
             class="w-full rounded-2xl border border-white/15 bg-white/5 px-4 py-3.5 text-white outline-none transition focus:border-white/40 focus:bg-white/10">
-            <option value="" selected disabled hidden>Select time</option>
+            <option value="">Select time</option>
             <option>10:00 AM</option>
             <option>11:00 AM</option>
             <option>12:00 PM</option>
@@ -169,9 +169,7 @@
     function renderBudgetOptions() {
       const list = BUDGET_OPTIONS[interestSelect.value] || BUDGET_OPTIONS.Plot;
       budgetSelect.innerHTML = "";
-      budgetSelect.add(new Option("Approximate Budget Range *", "", true, true));
-      budgetSelect.options[0].disabled = true;
-      budgetSelect.options[0].hidden = true;
+      budgetSelect.add(new Option("Approximate Budget Range *", ""));
       list.forEach((label) => budgetSelect.add(new Option(label, label)));
     }
     interestSelect.addEventListener("change", renderBudgetOptions);
